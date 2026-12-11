@@ -65,3 +65,7 @@ python3 scripts/check_notes.py origin/main HEAD
 ## Dry-run archive gate
 
 [Run the dry-run gate](docs/dry-run-gate.md) to check all proposed paths, validate a claim manifest, and evaluate trusted receipts against pinned inputs. The gate is read-only: it does not merge PRs, verify research, or configure GitHub. The older `check_notes.py` is an append-only helper, not a merge gate.
+
+## Unattended queue worker
+
+[Set up the archive worker](docs/archive-worker.md) to discover open PRs and check their exact revisions without GitHub Actions. It defaults to report-only. Live merging needs a dedicated app with an enforced write boundary and independent archive receipts; installing the toolkit does not activate that mode.
