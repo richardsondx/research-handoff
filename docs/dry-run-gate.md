@@ -41,3 +41,7 @@ From the toolkit root:
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+## Milestone admission
+
+New proposals need the milestone object from the claim template. It records a checked finding, a route-retiring counterexample, or a validated instrument that unlocks a specific calculation. The named evidence must be a new artifact in that note directory; replay is declarative and is never executed by the gate. Missing declarations are held. The checker cannot infer novelty from prose.

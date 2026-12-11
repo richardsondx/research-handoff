@@ -112,3 +112,7 @@ python3 scripts/check_notes.py origin/main HEAD
 ## Own a repo or contribute to one
 
 [Start or join a research project](docs/start-or-join.md). For a project you own, use the bootstrap to add the checkpoint, agent instructions, and a README contribution link. For someone else's public project, start with their open issues and follow their fork-and-PR workflow. For this toolkit itself, see [Contributing](CONTRIBUTING.md).
+
+## What belongs in the research archive
+
+The gate now requires a structured milestone: the prior baseline, a genuinely new result, a decision it changes, an evidence artifact, and a replay method. Notes without a declaration are held. Passing it is not a novelty verdict; the worker’s optional merge path requires a separate, trusted milestone review for the exact revisions.

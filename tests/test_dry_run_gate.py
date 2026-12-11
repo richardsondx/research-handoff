@@ -42,6 +42,10 @@ class Gate(unittest.TestCase):
         self.write(f"notes/{d}/NOTE.md","Summary")
         data={"task":TASK,"claim":"the bound passed","decision":"choose the next test",
               "scope":"one finite grid","inputs":{"baseline":self.base}}
+        self.write(f"notes/{d}/result.json",'{"result": "exact"}')
+        data["milestone"]={"kind":"checked_finding","baseline":"prior unresolved result",
+            "new_result":"exact finite bound","decision_delta":"retire numerical-only branch",
+            "evidence":"result.json","replay":"python check.py"}
         data.update(overrides)
         self.jsonfile(f"notes/{d}/claim.json",data)
 
@@ -58,6 +62,24 @@ class Gate(unittest.TestCase):
     def test_clean(self):
         self.note()
         self.assertEqual(self.archive()[1]["verdict"],"archive_candidate")
+
+    def test_missing_milestone(self):
+        self.note()
+        p=self.dir/"notes/fresh/claim.json"
+        d=json.loads(p.read_text()); del d["milestone"]; p.write_text(json.dumps(d))
+        self.assertEqual(self.archive()[1]["verdict"],"hold")
+
+    def test_routine_restatement(self):
+        self.note()
+        p=self.dir/"notes/fresh/claim.json"
+        d=json.loads(p.read_text()); d["milestone"]["new_result"]=d["milestone"]["baseline"]
+        p.write_text(json.dumps(d))
+        self.assertEqual(self.archive()[0],1)
+
+    def test_missing_evidence(self):
+        self.note()
+        (self.dir/"notes/fresh/result.json").unlink()
+        self.assertEqual(self.archive()[0],1)
 
     def test_state_edit(self):
         self.note()

@@ -72,7 +72,8 @@ def entry(cfg,pr,apply=False):
     # per-PR routing receipt must be supplied by trusted automation or a reviewer.
     receipt=cfg.get("archive_receipts",{}).get(str(num),{})
     if not (receipt.get("eligible") is True and receipt.get("head")==head
-            and receipt.get("base")==base):
+            and receipt.get("base")==base and
+            isinstance(receipt.get("milestone_review"),str) and receipt["milestone_review"].strip()):
         return dict(pr=num,head=head,base=base,verdict="hold",
                     reason="independent archive eligibility receipt missing or stale")
     protection=api(f"repos/{repo}/branches/{branch}/protection")

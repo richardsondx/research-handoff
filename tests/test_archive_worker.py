@@ -17,7 +17,7 @@ PR={"number":1,"state":"open","draft":False,"mergeable":True,"head":{"sha":HEAD}
 class WorkerTests(unittest.TestCase):
     def setUp(self):
         self.cfg={"repo":"person/project","branch":"main","mirror":".","app_slug":"verifier",
-                  "active_tasks":{},"archive_receipts":{"1":{"head":HEAD,"base":BASE,"eligible":True}}}
+                  "active_tasks":{},"archive_receipts":{"1":{"head":HEAD,"base":BASE,"eligible":True,"milestone_review":"Independently replayed a route-closing witness"}}}
         for name,response in (("call","true"),("commit",None),("archive_git",{"verdict":"archive_candidate"})):
             m=patch.object(w,name,return_value=response)
             mocked=m.start()

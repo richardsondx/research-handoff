@@ -25,3 +25,7 @@ Report mode is the default. The live path requires all of the following, and doe
 5. After verifying those prerequisites in a test repo, explicitly set `allow_merge: true`, set `app_slug`, provide the installation token via `GH_TOKEN`, and pass `--apply`. Missing or stale prerequisites hold the PR. An archive merge does not update the checkpoint or verify the research.
 
 Tests use a real local Git fixture for the gate and mocked GitHub responses for worker decisions. They don't establish that a live GitHub App installation, token refresh, or branch protection is configured. See [GitHub’s branch protection documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule).
+
+## Independent milestone review
+
+Live mode also requires a nonempty milestone_review on the trusted archive receipt. The review must explain what is new compared with the baseline and why it changes the next decision. The proposal author cannot write that receipt into the archive lane. The worker binds it to the exact head and base already recorded on the receipt; it does not create or authenticate reviews itself.

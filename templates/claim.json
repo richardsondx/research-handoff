@@ -5,5 +5,13 @@
   "scope": "Named finite fixture only.",
   "inputs": {
     "fixture": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "milestone": {
+    "kind": "checked_finding",
+    "baseline": "Pinned baseline did not enclose the finite test.",
+    "new_result": "The independent fixture establishes the interval [1/9,1/8].",
+    "decision_delta": "Use the certified fixture to validate the next numerical approximation.",
+    "evidence": "result.json",
+    "replay": "python3 check.py"
   }
 }

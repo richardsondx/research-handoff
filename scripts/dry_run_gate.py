@@ -82,9 +82,24 @@ def archive(changes, manifests, active):
             continue
         note=manifests(prefix+"claim.json")
         keys={"task","claim","decision","scope","inputs"}
+        if isinstance(note,dict) and "milestone" not in note:
+            reasons.append(ident+": no decision-changing milestone declared")
+            continue
+        keys.add("milestone")
         require(isinstance(note,dict) and set(note)==keys,
                 ident+": claim.json must have exactly "+", ".join(sorted(keys)))
-        require(all(nonempty(note[k]) for k in keys-{"inputs"}), ident+": empty claim field")
+        require(all(nonempty(note[k]) for k in keys-{"inputs","milestone"}), ident+": empty claim field")
+        milestone=note["milestone"]
+        fields={"kind","baseline","new_result","decision_delta","evidence","replay"}
+        require(isinstance(milestone,dict) and set(milestone)==fields and
+                all(nonempty(milestone[k]) for k in fields),
+                ident+": incomplete milestone")
+        require(milestone["kind"] in {"checked_finding","route_retired","instrument_unblocks"},
+                ident+": choose a supported milestone kind")
+        require(milestone["evidence"] in files-{"NOTE.md","claim.json"},
+                ident+": milestone evidence must be a new artifact in this note")
+        require(milestone["new_result"].strip().casefold()!=milestone["baseline"].strip().casefold(),
+                ident+": declared result repeats the baseline")
         inputs=note["inputs"]
         require(isinstance(inputs,dict) and inputs and all(nonempty(k) and
                 isinstance(v,str) and SHA.fullmatch(v) for k,v in inputs.items()),
@@ -94,7 +109,7 @@ def archive(changes, manifests, active):
             reasons.append(ident+": task is not confirmed active by coordinator")
     return {"verdict":"hold" if reasons else "archive_candidate",
             "notes":sorted(groups),"reasons":reasons,
-            "limits":"Structural check only. Relevance, secrets, and scientific truth are not certified."}
+            "limits":"Structural and milestone-declaration checks only. Novelty, relevance, secrets, and scientific truth are not certified."}
 
 def archive_git(base, head, active):
     changes=checked_diff(base,head)
