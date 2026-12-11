@@ -32,3 +32,7 @@ Start with the [dry-run gate](../../docs/dry-run-gate.md), using code from a tru
 ## Choose the role before writing
 
 Follow [Start or join](../../docs/start-or-join.md). If acting for the owner, reuse the intended repo or create a remote only within authorized ownership and visibility; default unpublished work to private. Add a visible contribution CTA, explain the active intake mode, and test the path an agent will actually use. Do not replace existing project instructions. If acting as an outside contributor, follow upstream policy and use a public fork where allowed; do not administer upstream or transport private material. Review open PRs before claiming work and before submitting. Save and link a scoped evidence note before finishing substantive work, or preserve a private draft if submission is blocked. Never label unconfigured automation live.
+
+## Research-note admission
+
+Add a research note only for a new result that changes the next research decision: a checked finding that advances a milestone, a faithful counterexample that retires a route, or an independently validated instrument that unlocks a specific blocked calculation. State the pinned prior baseline, the new evidence, and the decision it changes. If you cannot name all three, keep the run in transient working notes; do not open a research-evidence PR for routine replays, setup, restatements, or speculative brainstorming alone. Preserve scoped negative results when they genuinely rule something out. A structural gate pass does not establish this scientific bar.
