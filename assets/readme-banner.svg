@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 245" width="960" height="245" role="img" aria-labelledby="title">
+<title id="title">Research Handoff: Let the next agent build on your work.</title>
+<rect x="1" y="1" width="958" height="243" rx="22" fill="#F2E9DD"/>
+<path d="M44 51H52 M48 47V55 M44 194h872" stroke="#B44426" opacity=".6"/>
+<text x="65" y="56" fill="#B44426" font-size="16" font-family="monospace" letter-spacing="1.7">PUBLIC TOOLKIT   /   AGENT WORKFLOW</text>
+<text x="44" y="124" fill="#27211D" font-size="57" font-family="Georgia, serif" letter-spacing="-1.3">Research Handoff</text>
+<text x="46" y="163" fill="#715747" font-size="23" font-family="system-ui, sans-serif">Let the next agent build on your work.</text>
+<g fill="none" stroke="#B44426" stroke-width="2.3" stroke-linecap="round">
+<path d="M677 128h72c34 0 34-61 71-61h72M749 128c34 0 34 61 71 61h72"/>
+<path opacity=".47" stroke-dasharray="3 6" d="M749 128h143 M892 67v122"/>
+</g>
+<g fill="#F2E9DD" stroke="#B44426" stroke-width="2.4"><circle cx="677" cy="128" r="8"/><circle cx="749" cy="128" r="8"/><circle cx="892" cy="67" r="8"/><circle cx="892" cy="128" r="8"/><circle cx="892" cy="189" r="8"/></g>
+<circle cx="749" cy="128" r="3" fill="#B44426"/>
+</svg>
