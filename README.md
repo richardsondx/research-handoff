@@ -61,3 +61,7 @@ python3 scripts/check_notes.py origin/main HEAD
 **Tested in a local Git fixture:** Two branches added conflicting findings and both notes survived. The checker rejected a stale branch and attempts to overwrite or delete a merged note. It compares the proposed tree with the selected base; it cannot validate the evidence, enforce ownership, or protect a branch by itself.
 
 **What this does not do:** It does not launch agents, schedule jobs, or resume a crashed worker. It gives the next worker a verifiable place to pick up.
+
+## Dry-run archive gate
+
+[Run the dry-run gate](docs/dry-run-gate.md) to check all proposed paths, validate a claim manifest, and evaluate trusted receipts against pinned inputs. The gate is read-only: it does not merge PRs, verify research, or configure GitHub. The older `check_notes.py` is an append-only helper, not a merge gate.

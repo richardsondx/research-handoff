@@ -1,0 +1,9 @@
+{
+  "task": "https://github.com/example/lab/issues/1",
+  "claim": "The stated bound holds in the exact fixture.",
+  "decision": "Use this fixture as a control for the next experiment.",
+  "scope": "Named finite fixture only.",
+  "inputs": {
+    "fixture": "0123456789abcdef0123456789abcdef01234567"
+  }
+}

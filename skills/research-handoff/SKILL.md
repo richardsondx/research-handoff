@@ -24,3 +24,7 @@ Hand a fresh worker only the repo URL and a goal. It should identify the current
 
 ## Review guard
 When using the bundled checker, run `python3 scripts/check_notes.py origin/main HEAD` on the proposed branch after fetching. It fails on stale branches and edits, deletions or renames of existing notes. It checks Git history, not mathematical truth or who authored a change. The reviewer still owns checkpoint and count changes.
+
+## Optional automation setup
+
+Start with the [dry-run gate](../../docs/dry-run-gate.md), using code from a trusted revision and a coordinator-maintained task list. Archive candidates and verified claims are separate. Do not accept author-provided verification status. Do not enable auto-merge unless the owner opts in, branch permissions prevent contributor bypass, and a separate verifier can authenticate receipts and recheck both revisions at merge time. The bundled gate never merges or provisions GitHub settings.
