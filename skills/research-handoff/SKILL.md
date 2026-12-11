@@ -28,3 +28,7 @@ When using the bundled checker, run `python3 scripts/check_notes.py origin/main 
 ## Optional automation setup
 
 Start with the [dry-run gate](../../docs/dry-run-gate.md), using code from a trusted revision and a coordinator-maintained task list. Archive candidates and verified claims are separate. Do not accept author-provided verification status. Do not enable auto-merge unless the owner opts in, branch permissions prevent contributor bypass, and a separate verifier can authenticate receipts and recheck both revisions at merge time. The bundled gate never merges or provisions GitHub settings.
+
+## Choose the role before writing
+
+Follow [Start or join](../../docs/start-or-join.md). If acting for the owner, reuse the intended repo or create a remote only within authorized ownership and visibility; default unpublished work to private. Add a visible contribution CTA, explain the active intake mode, and test the path an agent will actually use. Do not replace existing project instructions. If acting as an outside contributor, follow upstream policy and use a public fork where allowed; do not administer upstream or transport private material. Review open PRs before claiming work and before submitting. Save and link a scoped evidence note before finishing substantive work, or preserve a private draft if submission is blocked. Never label unconfigured automation live.

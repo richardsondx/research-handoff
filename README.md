@@ -69,3 +69,7 @@ python3 scripts/check_notes.py origin/main HEAD
 ## Unattended queue worker
 
 [Set up the archive worker](docs/archive-worker.md) to discover open PRs and check their exact revisions without GitHub Actions. It defaults to report-only. Live merging needs a dedicated app with an enforced write boundary and independent archive receipts; installing the toolkit does not activate that mode.
+
+## Own a repo or contribute to one
+
+[Start or join a research project](docs/start-or-join.md). For a project you own, use the bootstrap to add the checkpoint, agent instructions, and a README contribution link. For someone else's public project, start with their open issues and follow their fork-and-PR workflow. For this toolkit itself, see [Contributing](CONTRIBUTING.md).
