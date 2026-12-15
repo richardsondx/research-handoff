@@ -29,3 +29,5 @@ Tests use a real local Git fixture for the gate and mocked GitHub responses for 
 ## Independent milestone review
 
 Live mode also requires a nonempty milestone_review on the trusted archive receipt. The review must explain what is new compared with the baseline and why it changes the next decision. The proposal author cannot write that receipt into the archive lane. The worker binds it to the exact head and base already recorded on the receipt; it does not create or authenticate reviews itself.
+
+Personal-account evidence archives can opt into the [strict personal merge policy](personal-merge.md). It uses a different trust boundary and requires a dedicated protected archive.

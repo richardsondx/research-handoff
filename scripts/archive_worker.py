@@ -10,6 +10,7 @@ import sys
 import time
 from pathlib import Path
 
+import personal_merge as pm
 from dry_run_gate import Block, archive_git, commit, read, require, SHA
 
 REPO=re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
@@ -63,6 +64,9 @@ def entry(cfg,pr,apply=False):
               "fetch","--quiet","--no-tags","--no-recurse-submodules",remote,
               "+refs/heads/"+branch+":"+dest,f"+refs/pull/{num}/head:"+proposal])
         require(commit(dest)==base and commit(proposal)==head,"base or head moved; retry")
+        if apply and pm.personal(cfg):
+            require(call(["git","rev-list","--parents","-n","1",head]).split()==[head,base],
+                    "personal mode requires one commit directly on the reviewed base")
         result=archive_git(base,head,cfg["active_tasks"])
     finally:
         os.chdir(orig)
@@ -76,12 +80,24 @@ def entry(cfg,pr,apply=False):
             isinstance(receipt.get("milestone_review"),str) and receipt["milestone_review"].strip()):
         return dict(pr=num,head=head,base=base,verdict="hold",
                     reason="independent archive eligibility receipt missing or stale")
-    protection=api(f"repos/{repo}/branches/{branch}/protection")
-    require(excluded_writers(protection,cfg["app_slug"]),
-            "cannot prove exclusive app write boundary; refusing to merge")
+    if pm.personal(cfg):
+        pm.check_policy(cfg,api)
+        current=api(f"repos/{repo}/pulls/{num}")
+        require(pull_ok(current,repo,branch,head,base),"proposal changed before status")
+        pm.check_review(cfg,current,receipt,api)
+        if not pm.has_status(cfg,head,api):
+            pm.publish_status(repo,head,api)
+    else:
+        protection=api(f"repos/{repo}/branches/{branch}/protection")
+        require(excluded_writers(protection,cfg["app_slug"]),
+                "cannot prove exclusive app write boundary; refusing to merge")
     latest=api(f"repos/{repo}/pulls/{num}")
     require(pull_ok(latest,repo,branch,head,base) and latest.get("mergeable") is True,
             "GitHub revision changed or mergeability not confirmed")
+    if pm.personal(cfg):
+        require(latest.get("mergeable_state")=="clean","waiting for GitHub checks and reviews")
+        pm.check_review(cfg,latest,receipt,api)
+        pm.check_policy(cfg,api)
     merged=api(f"repos/{repo}/pulls/{num}/merge","PUT",{"sha":head,"merge_method":"merge",
          "commit_title":f"Archive research evidence (#{num})",
          "commit_message":"Archive only. No checkpoint or scientific verdict advanced."})
@@ -96,7 +112,10 @@ def scan(cfg,apply):
         require(bool(os.environ.get("GH_TOKEN")),"supply dedicated GitHub App token to worker")
         require(isinstance(api("installation/repositories?per_page=1").get("repositories"),list),
                 "credential is not verified as an installation credential")
-        require(excluded_writers(api(f"repos/{repo}/branches/{branch}/protection"),cfg["app_slug"]),
+        if pm.personal(cfg):
+            pm.check_policy(cfg,api)
+        else:
+            require(excluded_writers(api(f"repos/{repo}/branches/{branch}/protection"),cfg["app_slug"]),
                 "cannot prove exclusive app write boundary")
     for page in range(1,21):
         prs=api(f"repos/{repo}/pulls?state=open&base={branch}&sort=created&direction=asc&per_page=100&page={page}")
@@ -118,13 +137,21 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config",required=True,help="trusted local JSON, outside PR data")
     p.add_argument("--watch",type=int,metavar="SECONDS")
-    p.add_argument("--apply",action="store_true")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--apply",action="store_true")
+    mode.add_argument("--check-policy",action="store_true",
+                      help="read-only personal branch protection check, no token or receipt validation")
     args=p.parse_args()
     try:
         cfg=read(args.config)
         require(bool(REPO.fullmatch(cfg["repo"]) and BRANCH.fullmatch(cfg["branch"])),
                 "invalid repo or branch")
         require(args.watch is None or args.watch>=60,"poll at most once a minute")
+        if args.check_policy:
+            require(args.watch is None and pm.personal(cfg),"use personal-strict without --watch")
+            pm.check_policy(cfg,api)
+            print(json.dumps({"verdict":"policy_matches","repo":cfg["repo"]}))
+            return 0
         mirror=Path(cfg["mirror"]).expanduser().resolve()
         with (mirror/"handoff-worker.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

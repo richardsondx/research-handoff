@@ -116,3 +116,5 @@ python3 scripts/check_notes.py origin/main HEAD
 ## What belongs in the research archive
 
 The gate now requires a structured milestone: the prior baseline, a genuinely new result, a decision it changes, an evidence artifact, and a replay method. Notes without a declaration are held. Passing it is not a novelty verdict; the worker’s optional merge path requires a separate, trusted milestone review for the exact revisions.
+
+For dedicated evidence archives owned by individual accounts, see the [personal merge policy and readiness check](docs/personal-merge.md).
